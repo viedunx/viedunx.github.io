@@ -18,7 +18,7 @@ img{display:block;max-width:100%}
 
 /* ===== Flowing Liquid-Satin Monochrome Background ===== */
 .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#070709}
-.bg-fx::before{content:"";position:absolute;inset:-6%;background:url("bg-silk.jpg") center/cover no-repeat;
+.bg-fx::before{content:"";position:absolute;inset:-6%;background:url("bg-silk.jpg?v=2") center/cover no-repeat;
   filter:brightness(.62) contrast(1.12);opacity:.92;will-change:transform;animation:silkDrift 26s ease-in-out infinite alternate}
 .bg-fx::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(6,6,8,.18),rgba(6,6,8,.68) 100%)}
 @keyframes silkDrift{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.12) translate(-2%,-2%)}}
