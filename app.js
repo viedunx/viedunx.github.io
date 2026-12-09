@@ -90,50 +90,78 @@
       </div>`;
   });
 
-  /* ---------- sequential lazy-load as user scrolls ---------- */
+  /* ---------- smart lookahead prefetch (4 concurrent) + viewport play/pause ---------- */
+  const MAX_CONCURRENT = 4;
   const queue = [];
-  let loading = false;
-  const pump = () => {
-    if (loading || !queue.length) return;
-    const v = queue.shift();
-    if (!v || v.dataset.loaded) return pump();
-    // Skip if user already scrolled away before its turn
+  let active = 0;
+
+  const isNear = (v, margin) => {
     const r = v.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return pump();
-    loading = true;
-    const done = () => {
-      v.dataset.loaded = "1";
-      v.classList.add("ok");
-      const ph = v.previousElementSibling;
-      if (ph && ph.classList.contains("ph")) ph.remove();
-      loading = false;
-      pump();
-    };
-    v.addEventListener("loadeddata", done, { once: true });
-    v.addEventListener("error", done, { once: true });
-    v.src = v.dataset.src;
-    v.load();
-    v.play().catch(() => {});
+    return r.bottom >= -margin && r.top <= innerHeight + margin;
   };
 
-  const vidIO = new IntersectionObserver((entries) => {
+  const pump = () => {
+    while (active < MAX_CONCURRENT && queue.length) {
+      // Pick the queued video closest to the current viewport
+      let bestIdx = 0, bestDist = Infinity;
+      for (let i = 0; i < queue.length; i++) {
+        const r = queue[i].getBoundingClientRect();
+        const d = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      }
+      const v = queue.splice(bestIdx, 1)[0];
+      if (!v || v.dataset.loaded || v.dataset.loading) continue;
+      if (!isNear(v, 1100)) continue;
+      v.dataset.loading = "1";
+      active++;
+      const done = () => {
+        if (v.dataset.done) return;
+        v.dataset.done = "1";
+        v.dataset.loaded = "1";
+        v.classList.add("ok");
+        const ph = v.previousElementSibling;
+        if (ph && ph.classList.contains("ph")) ph.remove();
+        if (isNear(v, 150)) v.play().catch(() => {});
+        active--;
+        pump();
+      };
+      v.addEventListener("loadeddata", done, { once: true });
+      v.addEventListener("error", done, { once: true });
+      v.preload = "auto";
+      v.src = v.dataset.src;
+      v.load();
+    }
+  };
+
+  // Preload ~1.5 screens ahead so videos are ready before scrolling into view
+  const loadIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       const v = en.target;
       if (en.isIntersecting) {
-        if (v.dataset.loaded) {
-          v.play().catch(() => {});
-        } else if (!queue.includes(v)) {
+        if (!v.dataset.loaded && !v.dataset.loading && !queue.includes(v)) {
           queue.push(v);
-          pump();
         }
       } else {
         const idx = queue.indexOf(v);
         if (idx >= 0) queue.splice(idx, 1);
-        if (!v.paused) v.pause();
       }
     });
-  }, { rootMargin: "0px", threshold: 0.15 });
-  $$(".card-vid").forEach((v) => vidIO.observe(v));
+    pump();
+  }, { rootMargin: "1000px 0px", threshold: 0 });
+
+  // Only decode/play videos currently near the screen
+  const playIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) {
+        if (v.dataset.loaded) v.play().catch(() => {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }, { rootMargin: "150px 0px", threshold: 0.05 });
+
+  $$(".card-vid").forEach((v) => { loadIO.observe(v); playIO.observe(v); });
 
   /* ---------- modal ---------- */
   const modal = $("#modal"), box = $("#modalBox"), body = $("#modalBody");
