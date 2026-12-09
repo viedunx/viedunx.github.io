@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIỆT DŨNG · Video Production Portfolio</title>
+<meta name="description" content="Vũ Việt Dũng – Videographer, sản xuất video quảng cáo, Motion 2D & VFX tại Hà Nội.">
+<meta property="og:title" content="VIỆT DŨNG · Video Production Portfolio">
+<meta property="og:description" content="Videographer · Motion 2D · VFX – Hà Nội">
+<meta property="og:image" content="dung.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=38">
+</head>
+<body>
+
+<!-- SVG Blur-Noise filter (grainy stippled blur edges) -->
+<svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="blurNoise" x="-35%" y="-45%" width="170%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="b" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blurNoiseSoft" x="-35%" y="-45%" width="170%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="b" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Smoked frosted monochrome blur + fine grain background -->
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-blur b1"></div>
+  <div class="bg-blur b2"></div>
+  <div class="bg-blur b3"></div>
+  <div class="bg-mullion"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<!-- Minimal monochrome intro -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-dots"><span></span><span class="o"></span><span class="r"></span></div>
+  <div class="intro-count soft-title" id="introCount">
+    <span class="st-sharp">03</span>
+    <span class="st-blur" aria-hidden="true">03</span>
+  </div>
+  <img class="intro-logo" src="vietdung-title.png" alt="việt dũng">
+  <div class="intro-label mono">VIDEO PRODUCTION · 2020 — 2026</div>
+  <button class="intro-skip mono" id="introSkip">SKIP ↗</button>
+</div>
+
+<!-- Basecamp-style translucent pill topbar -->
+<header class="topbar">
+  <div class="top-pills">
+    <button class="pill on mobile-menu-btn" id="menuBtn" aria-expanded="false">Menu ▾</button>
+    <a class="pill desk-only on" href="#home" data-go="0">Index</a>
+    <a class="pill desk-only" href="#fashion" data-go="2">Dự án</a>
+    <a class="pill desk-only" href="#exp-block">Kinh nghiệm</a>
+  </div>
+  <a class="brand mono" href="#home" data-go="0">VIỆT DŨNG</a>
+  <div class="top-pills right">
+    <span class="pill tc mono" id="timecode">00:00:00:00</span>
+    <a class="pill accent-pill" href="#contact" data-go="10">Liên hệ</a>
+  </div>
+</header>
+
+<!-- Mobile quick-jump menu drawer -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer-inner" id="drawerList"></div>
+</div>
+
+<main id="deck">
+
+  <!-- 01 GIỚI THIỆU (Editorial bento + Kinh nghiệm + Liên hệ nhanh) -->
+  <section class="slide" id="home" data-title="Giới thiệu">
+    <div class="glass-sheet hero-sheet">
+      <div class="sheet-bar mono">
+        <div class="crosses">+ + + +</div>
+        <div class="dots3"><span></span><span class="o"></span><span class="r"></span></div>
+        <div class="spec">N: 01 · HANOI, VN</div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-text">
+          <div class="mono meta-line"><span>ROLE: Videographer · Motion 2D · VFX</span><span>EXP: 2020 — 2026</span></div>
+          <h1 class="title-img-wrap"><img class="title-img" src="vietdung-title.png" alt="việt dũng"></h1>
+          <p class="sub-name mono muted">VŨ VIỆT DŨNG · @VIE.DUNX · HANOI, VIETNAM</p>
+          <p class="lead">Cử nhân Graphic Design – Đại học Greenwich Việt Nam, với <b>6 năm kinh nghiệm</b> sản xuất video đa lĩnh vực: <b>Thời trang · Công nghệ · Ô tô – Xe máy · Motion 2D &amp; VFX</b>. Kết hợp tư duy hình ảnh, hậu kỳ và AI để tạo ra sản phẩm sắc nét, giàu nhịp điệu.</p>
+          <div class="cta">
+            <a class="pill solid" href="#fashion" data-go="2">Xem dự án ↓</a>
+            <a class="pill" href="#contact" data-go="10">Liên hệ hợp tác</a>
+          </div>
+          <div class="quick-contact mono">
+            <a href="https://zalo.me/0969538997" target="_blank" rel="noopener">Zalo: +84 969 538 997 ↗</a>
+            <a href="mailto:vietdung16897@gmail.com">M: vietdung16897@gmail.com</a>
+            <a href="https://fb.com/vvd1997" target="_blank" rel="noopener">FB ↗</a>
+            <a href="https://www.instagram.com/vie.dunx/" target="_blank" rel="noopener">IG @vie.dunx ↗</a>
+            <a href="https://www.tiktok.com/@visualism_vie" target="_blank" rel="noopener">TT @visualism_vie ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <div class="frame">
+            <img src="dung.jpg" alt="Vũ Việt Dũng">
+            <div class="frame-meta mono"><span>● REC</span><span>4K · 25P</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats mono">
+        <div><span class="k">SINCE</span><b data-count="2020">2020</b></div>
+        <div><span class="k">ARCHIVE</span><b data-count="76">76</b></div>
+        <div><span class="k">LED SHOWS</span><b data-count="10">10</b></div>
+        <div><span class="k">TIKTOK VIEWS</span><b data-count="410" data-suffix="K+">410K+</b></div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Thương hiệu & dự án">
+      <div class="marquee-track mono" id="marquee"></div>
+    </div>
+
+    <!-- Kinh nghiệm & Kỹ năng (3-column editorial spec style) -->
+    <div class="glass-sheet exp-sheet" id="exp-block">
+      <div class="sheet-bar mono">
+        <div>01.B · KINH NGHIỆM & KỸ NĂNG</div>
+        <div class="dots3"><span class="r"></span><span class="o"></span><span></span></div>
+        <div>GREENWICH VN · GRAPHIC DESIGN</div>
+      </div>
+
+      <div class="exp">
+        <ol class="timeline">
+          <li><span class="yr mono">2026</span><div><b>Freelance</b><p>UPYO · Xanh SM · Ignis · Tùng Moscow · TenDigital (Singapore)</p></div></li>
+          <li><span class="yr mono">2025</span><div><b>Freelance</b><p>UPYO · TenDigital (Singapore) · Delco Farm · Ignis · Xanh SM · Cava Uniform</p></div></li>
+          <li><span class="yr mono">2024</span><div><b>Freelance</b><p>Anh Nam Thơm Review · UPYO · Millon (France) · ADELA – Hơn cả một gia sư · TenDigital (Singapore) · Dr. Xuân Đào · Lena by Lemanic</p></div></li>
+          <li><span class="yr mono">2023</span><div><b>Leader Media · JourneyOfficial.US</b><p>Quản lý team media &amp; sản xuất video ads sản phẩm công nghệ thị trường US/UK/AU</p></div></li>
+          <li><span class="yr mono">2022</span><div><b>Fulltime Media · JourneyOfficial.US</b><p>Quay dựng video ads &amp; reels sản phẩm công nghệ · Freelance Lusie Luxury</p></div></li>
+          <li><span class="yr mono">2020</span><div><b>Fulltime Media · AZS Agency</b><p>Freelance tại DROPX</p></div></li>
+        </ol>
+
+        <div class="skills">
+          <div class="spec-group">
+            <h3 class="mono">SOFTWARE</h3>
+            <div class="apps">
+              <div class="app"><b>Pr</b><span>Premiere</span></div>
+              <div class="app"><b>Ae</b><span>After Effects</span></div>
+              <div class="app"><b>Ps</b><span>Photoshop</span></div>
+              <div class="app"><b>Ai</b><span>Illustrator</span></div>
+              <div class="app"><b>Cc</b><span>CapCut</span></div>
+            </div>
+          </div>
+          <div class="spec-group">
+            <h3 class="mono">AI TOOLS</h3>
+            <ul class="chips">
+              <li>Kling AI</li><li>ChatGPT</li><li>Antigravity</li><li>Claude</li>
+            </ul>
+          </div>
+          <div class="spec-group">
+            <h3 class="mono">GEAR & CAPABILITIES</h3>
+            <ul class="chips">
+              <li>Sony A7 IV</li><li>Sigma 24–70mm</li><li>DJI RS3 Pro</li><li>DJI Mic</li><li>Tripod</li><li>Studio Lighting</li>
+              <li>Visual LED Mapping</li><li>VFX · Transition</li><li>Color Grading</li><li>Fashion Lookbook</li>
+            </ul>
+          </div>
+          <div class="spec-group">
+            <h3 class="mono">EDUCATION & BASE</h3>
+            <p class="edu"><b>Graphic Design</b> – University of Greenwich Việt Nam<br><span class="muted mono">2015 — 2021 · Tốt nghiệp 2022 · Thanh Xuân, Hà Nội</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PERSONAL BRANDING -->
+  <section class="slide project" id="branding" data-key="branding" data-title="Personal"></section>
+
+  <!-- Divider separating personal branding from client projects -->
+  <div class="section-divider">
+    <div class="sd-bar mono">
+      <span><span class="red">●</span> CLIENT WORK</span>
+      <span>DỰ ÁN THỰC HIỆN CHO KHÁCH HÀNG · <span class="nowrap">03 — 10</span></span>
+    </div>
+  </div>
+
+  <!-- 03-10 CLIENT PROJECTS -->
+  <section class="slide project" id="fashion" data-key="fashion" data-title="Thời trang"></section>
+  <section class="slide project" id="bds" data-key="bds" data-title="BĐS"></section>
+  <section class="slide project" id="tech" data-key="tech" data-title="Công nghệ"></section>
+  <section class="slide project" id="xe" data-key="xe" data-title="Xe"></section>
+  <section class="slide project" id="commercial" data-key="commercial" data-title="Commercial"></section>
+  <section class="slide project" id="motion" data-key="motion" data-title="Motion AE"></section>
+  <section class="slide project" id="beauty" data-key="beauty" data-title="Thẩm mỹ"></section>
+  <section class="slide project" id="education" data-key="education" data-title="Giáo dục"></section>
+
+  <!-- 11 LIÊN HỆ -->
+  <section class="slide" id="contact" data-title="Liên hệ">
+    <div class="glass-sheet contact-sheet">
+      <div class="sheet-bar mono">
+        <div>11 · CONTACT</div>
+        <div class="dots3"><span></span><span class="o"></span><span class="r"></span></div>
+        <div>AVAILABLE FOR PROJECTS</div>
+      </div>
+      <div class="contact">
+        <h2 class="contact-img-wrap"><img class="contact-img" src="contact-title.png" alt="cùng làm những dự án đẹp nhé."></h2>
+        <p class="sub">Nhận quay dựng thời trang, BĐS, ads công nghệ, VFX xe, commercial & motion AE / visual LED.</p>
+        <div class="contact-grid">
+          <div class="c-item"><span class="mono muted">PHONE / ZALO</span><a href="https://zalo.me/0969538997" target="_blank" rel="noopener">+84 969 538 997 ↗</a><button class="copy" data-copy="0969538997">Copy</button></div>
+          <div class="c-item"><span class="mono muted">EMAIL</span><a href="mailto:vietdung16897@gmail.com">vietdung16897@gmail.com</a><button class="copy" data-copy="vietdung16897@gmail.com">Copy</button></div>
+          <div class="c-item"><span class="mono muted">FACEBOOK</span><a href="https://fb.com/vvd1997" target="_blank" rel="noopener">fb.com/vvd1997 ↗</a></div>
+          <div class="c-item"><span class="mono muted">INSTAGRAM</span><a href="https://www.instagram.com/vie.dunx/" target="_blank" rel="noopener">@vie.dunx ↗</a></div>
+          <div class="c-item"><span class="mono muted">TIKTOK</span><a href="https://www.tiktok.com/@visualism_vie" target="_blank" rel="noopener">@visualism_vie ↗</a></div>
+          <div class="c-item"><span class="mono muted">FULL ARCHIVE</span><a id="driveAll" target="_blank" rel="noopener">Google Drive ↗</a></div>
+        </div>
+        <div class="sheet-foot mono muted">
+          <span>LOC: Thanh Xuân, Hà Nội</span>
+          <span>© 2026 VŨ VIỆT DŨNG</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Minimal bottom index bar -->
+<nav class="navbar" aria-label="Điều hướng mục">
+  <button class="nav-arrow" id="prev" aria-label="Mục trước">‹</button>
+  <div class="nav-dots" id="dots"></div>
+  <span class="mono counter" id="counter">01 / 11</span>
+  <button class="nav-arrow" id="next" aria-label="Mục sau">›</button>
+</nav>
+
+<!-- Video modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-head"><span class="mono" id="modalTitle"></span><button id="modalClose" aria-label="Đóng">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot mono"><a id="modalLink" target="_blank" rel="noopener">Mở tab mới ↗</a><span class="muted" id="modalNote"></span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Đã copy!</div>
+
+<script src="data.js?v=49"></script>
+<script src="app.js?v=38"></script>
+</body>
+</html>
