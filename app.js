@@ -35,7 +35,7 @@
     const modalRatio = ratio === "v" ? "v" : "h";
     const arStyle = customAr ? ` style="aspect-ratio:${customAr}"` : "";
     const mediaHTML = preview
-      ? `<span class="ph">LOADING</span><video class="card-vid${isWide ? " contain" : ""}" muted loop playsinline preload="none" data-src="${MEDIA_BASE}${preview}"></video>`
+      ? `<span class="ph">LOADING</span><video class="card-vid${isWide ? " contain" : ""}" autoplay muted loop playsinline webkit-playsinline preload="none" data-src="${MEDIA_BASE}${preview}"></video>`
       : `<span class="ph">LOADING</span>
          <img loading="lazy" referrerpolicy="no-referrer" alt="" src="${thumb(driveId)}" onload="this.classList.add('ok');if(this.previousElementSibling)this.previousElementSibling.remove()" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src+'&t='+Date.now()},1200)}else if(this.previousElementSibling){this.previousElementSibling.textContent='▶ PREVIEW'}">`;
     return `
@@ -90,8 +90,11 @@
       </div>`;
   });
 
-  /* ---------- smart lookahead prefetch (4 concurrent) + viewport play/pause ---------- */
-  const MAX_CONCURRENT = 4;
+  /* ---------- smart lookahead prefetch + iOS decoder recycling ---------- */
+  const isMobile = matchMedia("(max-width: 820px)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  const MAX_CONCURRENT = isMobile ? 2 : 4;
+  const PRELOAD_MARGIN = isMobile ? 450 : 1000;
+  const RELEASE_MARGIN = isMobile ? 1400 : 3500;
   const queue = [];
   let active = 0;
 
@@ -100,9 +103,32 @@
     return r.bottom >= -margin && r.top <= innerHeight + margin;
   };
 
+  const tryPlay = (v) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  };
+
+  // Free off-screen decoders so iPhone/Safari never hits its ~12-16 hardware video limit
+  const releaseFarVideos = () => {
+    if (!isMobile) return;
+    $$(".card-vid").forEach((v) => {
+      if (v.dataset.loaded && !isNear(v, RELEASE_MARGIN)) {
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+        v.classList.remove("ok");
+        delete v.dataset.loaded;
+        delete v.dataset.loading;
+        delete v.dataset.done;
+      }
+    });
+  };
+
   const pump = () => {
     while (active < MAX_CONCURRENT && queue.length) {
-      // Pick the queued video closest to the current viewport
       let bestIdx = 0, bestDist = Infinity;
       for (let i = 0; i < queue.length; i++) {
         const r = queue[i].getBoundingClientRect();
@@ -111,7 +137,7 @@
       }
       const v = queue.splice(bestIdx, 1)[0];
       if (!v || v.dataset.loaded || v.dataset.loading) continue;
-      if (!isNear(v, 1100)) continue;
+      if (!isNear(v, PRELOAD_MARGIN + 150)) continue;
       v.dataset.loading = "1";
       active++;
       const done = () => {
@@ -121,19 +147,25 @@
         v.classList.add("ok");
         const ph = v.previousElementSibling;
         if (ph && ph.classList.contains("ph")) ph.remove();
-        if (isNear(v, 150)) v.play().catch(() => {});
+        if (isNear(v, 200)) tryPlay(v);
         active--;
+        releaseFarVideos();
         pump();
       };
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute("webkit-playsinline", "");
       v.addEventListener("loadeddata", done, { once: true });
+      v.addEventListener("canplay", () => { if (isNear(v, 200)) tryPlay(v); }, { once: true });
       v.addEventListener("error", done, { once: true });
       v.preload = "auto";
       v.src = v.dataset.src;
       v.load();
+      tryPlay(v);
     }
   };
 
-  // Preload ~1.5 screens ahead so videos are ready before scrolling into view
   const loadIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       const v = en.target;
@@ -147,21 +179,30 @@
       }
     });
     pump();
-  }, { rootMargin: "1000px 0px", threshold: 0 });
+  }, { rootMargin: `${PRELOAD_MARGIN}px 0px`, threshold: 0 });
 
-  // Only decode/play videos currently near the screen
   const playIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       const v = en.target;
       if (en.isIntersecting) {
-        if (v.dataset.loaded) v.play().catch(() => {});
+        if (v.dataset.loaded) tryPlay(v);
       } else if (!v.paused) {
         v.pause();
       }
     });
+    releaseFarVideos();
   }, { rootMargin: "150px 0px", threshold: 0.05 });
 
   $$(".card-vid").forEach((v) => { loadIO.observe(v); playIO.observe(v); });
+
+  // Resume visible videos on first touch (unlocks iOS Safari / Zalo WebView autoplay)
+  const unlockTouch = () => {
+    $$(".card-vid").forEach((v) => {
+      if (v.dataset.loaded && v.paused && isNear(v, 150)) tryPlay(v);
+    });
+  };
+  document.addEventListener("touchstart", unlockTouch, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) unlockTouch(); });
 
   /* ---------- modal ---------- */
   const modal = $("#modal"), box = $("#modalBox"), body = $("#modalBody");
