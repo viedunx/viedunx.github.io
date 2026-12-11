@@ -24,7 +24,7 @@ const PROJECTS = {
           ["UPYO · 08", "1sT7cxD4lK0nIoCj5XMWnSyEcW3SzN_-4", "upyo-05.mp4", "v"],
           ["UPYO · C9338", "1aLXH_PYppG1TgrpXlSHhzu8YiMOV2ywY", "upyo-06.mp4", "v"],
           ["UPYO · 2 (3)", "1DprNxA6VyXWIleMlAXY7iT3Wq1Zh6wL8", "upyo-07.mp4", "v"],
-          ["UPYO · 04 (New)", "1vJIFZWO3vHm1begHma03JN1Ccc8Z7XVY", "upyo-08.mp4", "v"],
+          ["UPYO · 1.1", "1CWCLMPWgkgIyOEhwhhNiRaWbdhdfDANw", "upyo-08.mp4?v=2", "v"],
         ],
       },
       {
